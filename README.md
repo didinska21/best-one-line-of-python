@@ -25,3 +25,12 @@ python3 main.py
 ```
 
 It uses only the Python standard library, no network access, and no input-file reads. The entry is one line of UTF-8 text, 202 characters plus a trailing newline.
+
+## Verification
+
+The line was checked before submitting:
+
+- It runs as written (`python3 -c '<line>'`) and prints `Optimal workloads: 43 47` with exit status 0 and no stderr.
+- The split is provably optimal: 43 is achievable (23 + 13 + 7) and no subset sums to 44 or 45, so no division beats a 43/47 split.
+- The bitset algorithm matched exhaustive enumeration on all 3,906 lists of zero through five jobs with durations zero through four, and on all 64 assignments of the displayed jobs.
+- `main.py` is deterministic: two runs produce byte-identical `entry.txt` files.
